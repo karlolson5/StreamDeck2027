@@ -1,12 +1,12 @@
 # FRC Stream Deck Controller
-Driver Station side code for using a Stream Deck XL as an FRC Robot Controller via NetworkTables4 communication. See https://github.com/karlolson5/OrangeLib/tree/main/2027/src/main/java/first/lib/util/Controls/StreamDeck *[currently private]* for the robot side code.
+Driver Station side code for using a Stream Deck XL as an FRC Robot Controller via NetworkTables4 communication. See https://github.com/FRC3476/FRC-2026-Rebuilt-Systemcore *[currently private for non-FRC 3476 members]* for the robot side code.
 
 ## Install
-On Windows, simply download StreamDeck2027-Windows.exe from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases).
+On Windows, simply download StreamDeck2027-Windows.exe from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases). To allow running the app without confirming the prompt, right-click the .exe file and select Properties, then check the Unblock checkbox near the bottom of the General tab, then click Apply, and then click OK.
 
-On MacOS, download StreamDeck2027-Mac.tar.gz from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases), then extract the file, then run `xattr -d com.apple.quarantine StreamDeck2027-Mac.app` in the folder containing the app, or right click, press Open, click Done when you get a security warning, then go to System Settings > Privacy & Security and find the notification and press Open Anyway. From then on, you can run it as normal.
+On MacOS, download StreamDeck2027-Mac.tar.gz from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases), then extract the file, then in Terminal, run `xattr -d com.apple.quarantine StreamDeck2027-Mac.app` in the folder containing the app, or right click, press Open, click Done when you get a security warning, then go to System Settings > Privacy & Security and find the notification and press Open Anyway. From then on, you can run it as normal.
 
-On MacOS, download StreamDeck2027-Linux.tar.gz from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases), then extract the file.
+On Linux, download StreamDeck2027-Linux.tar.gz from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases), then extract the file.
 
 ## Building the Code
 To build the executable from source, see the `scripts` folder.
