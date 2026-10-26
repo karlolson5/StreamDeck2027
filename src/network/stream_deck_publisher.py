@@ -59,6 +59,7 @@ class StreamDeckPublisher(OutputPublisher):
 
         for index, key in current.items():
             if index not in self._button_publishers:
+                print(f"creating press topic Button/{index}/{key}")
                 tbl = self._controller.table.getSubTable(f"Button/{index}")
                 pub = tbl.getBooleanTopic(key).publish(c.PRESSED_PUBLISH_OPTIONS)
                 self._button_publishers[index] = (pub, key)
@@ -102,5 +103,6 @@ class StreamDeckPublisher(OutputPublisher):
             for pub, _ in self._button_publishers.values():
                 if pub:
                     pub.close()
+            self._button_publishers.clear()
         except Exception as e:
             print(f"Error during StreamDeckPublisher cleanup: {e}")

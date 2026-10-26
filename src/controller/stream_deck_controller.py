@@ -21,6 +21,12 @@ class StreamDeckController:
     def _init(self, deck: Optional[StreamDeck], button_suppliers: Optional[dict[int, tuple[Callable[[],ButtonConfig], Callable[[],bool]]]]):
         button_suppliers = button_suppliers or {}
         self._deck: StreamDeck = deck if deck else None
+        self._deck.open() if self._deck else None
+        try:
+            self._desc = (f'{self._deck.deck_type()} (sn: {self._deck.get_serial_number()})'
+                        if self._deck else 'no deck')
+        except TransportError:
+            self._desc = f'{self._deck.deck_type()} (sn: unknown)'
         self.num_rows, self.num_cols = self._deck.key_layout() if self._deck else (0,0)
         self.num_buttons = self._deck.key_count() if self._deck else 0
         self._default_background = self.generate_key_images_from_deck_sized_image(u.asset_path("images",c.BACKGROUND_IMAGE)) if self._deck else {}
@@ -35,6 +41,9 @@ class StreamDeckController:
         self._deck.set_key_callback(self.on_key_change) if self._deck else None
         self.update()
 
+    def __repr__(self):
+        return self._desc
+
     def re_init(self, deck: Optional[StreamDeck], button_suppliers: Optional[dict[int, tuple[Callable[[],ButtonConfig], Callable[[],bool]]]]):
         self.close()
         self._init(deck, button_suppliers)
@@ -48,12 +57,10 @@ class StreamDeckController:
         except TransportError:
             pass
 
-    def __repr__(self):
-        return f'{self._deck.deck_type()} (sn: {self._deck.get_serial_number()})'
-
     def open(self):
-        self._deck.open()
-        print(f'Opened {self}')
+        if not self.is_open():
+            self._deck.open()
+            print(f'Opened {self}')
 
     def is_open(self):
         return self._deck.is_open()
@@ -63,10 +70,16 @@ class StreamDeckController:
             self.close_deck()
 
     def close_deck(self):
-        if self._deck.is_open():
-            self.render_default_background()
-            self._deck.close()
-            print(f'Closed {self}')
+        try:
+            if self._deck.is_open():
+                try:
+                    self.render_default_background()
+                except TransportError:
+                    pass
+                self._deck.close()
+                print(f'Closed {self}')
+        except TransportError:
+            pass
 
     def generate_key_images_from_deck_sized_image(self, image_filename: str) -> dict[int, bytes]:
         image = self.create_full_deck_sized_image(image_filename)
@@ -154,6 +167,8 @@ class StreamDeckController:
         
         if not self._remote_connected:
             self.render_default_background()
+            for b in self.buttons.values():
+                b.needs_render = True
             return
 
         for b in self.buttons.values():

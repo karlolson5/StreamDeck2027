@@ -32,7 +32,6 @@ else:
 
 _running: bool = True
 
-
 def exit_gracefully(*_):
     global _running
     _running = False
@@ -50,6 +49,8 @@ def set_nt_target(target_simulated: bool, app_state: AppState):
 
 
 def main(running: Callable[[], bool], app_state: AppState, status_win: Optional[StatusWindow] = None):
+    last_dbg = 0
+
     set_nt_target(app_state.target_simulated_robot, app_state)
 
     controller = StreamDeckController()
@@ -92,15 +93,29 @@ def main(running: Callable[[], bool], app_state: AppState, status_win: Optional[
                 if not deck.is_visual():
                     continue
 
-                controller.re_init(deck, sub.get_button_config_callables())
-                sub.re_init()
-                controller.re_init(deck, sub.get_button_config_callables())
-                pub.re_init()
-                controller.re_init(deck, sub.get_button_config_callables())
+                try:
+                    controller.re_init(deck, sub.get_button_config_callables())
+                    sub.re_init()
+                    controller.re_init(deck, sub.get_button_config_callables())
+                    pub.re_init()
+                    controller.re_init(deck, sub.get_button_config_callables())
+                except TransportError as e:
+                    print(f"Stream Deck not ready ({e}); retrying...")
+                    try:
+                        controller.close()
+                    except Exception:
+                        pass
+                    time.sleep(1)
+                    continue
 
                 with controller:
                     pub.send_connected(True)
                     last_time = time.time()
+
+                    if time.time() - last_dbg > 1.0:
+                        last_dbg = time.time()
+                        b0 = controller.buttons.get(0)
+                        print("btn0 key:", repr(b0.key) if b0 else None)
 
                     while running() and controller.is_open():
                         try:

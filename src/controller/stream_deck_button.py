@@ -59,17 +59,23 @@ class StreamDeckButton:
         self.active: bool = self.active_supplier()
         self.publish_list: list[bool] = []
         self.last_render_hash: int = 0
+        self.needs_render: bool = True
 
     def update(self):
         new_active = self.active_supplier()
         new_config = self.config_supplier()
-        if new_active == self.active and new_config == self.config:
+        if not self.needs_render and new_active == self.active and new_config == self.config:
             return
+        if new_config != self.config:
+            print(f'{self.key} new config: {new_config._key()} instead of {self.config._key()}')
+        if new_active != self.active:
+            print(f'{self.key} new active: {new_active} instead of {self.active}')
         if new_config.key:
             self.key = self._validate_key(new_config.key)
         self.active = new_active
         self.config = new_config
         self.render_key_image(self.create_key_image())
+        self.needs_render = False
         return
 
     def _validate_key(self, key: str) -> str:
