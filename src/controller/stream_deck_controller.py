@@ -181,7 +181,6 @@ class StreamDeckController:
     def on_key_change(self, _, key: int, selected: bool):
         state = "pressed" if selected else "released"
         print(f"Button {key} {state}")
-        # print(f"Button {key} {"pressed" if selected else "released"}") # WARNING: THIS DOESN'T WORK FOR PYTHON<=3.11
         b = self.buttons.get(key)
         if b is None:
             print(f"Button {key} doesn't exist, publishing nothing")

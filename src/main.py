@@ -115,7 +115,6 @@ def main(running: Callable[[], bool], app_state: AppState, status_win: Optional[
                     if time.time() - last_dbg > 1.0:
                         last_dbg = time.time()
                         b0 = controller.buttons.get(0)
-                        print("btn0 key:", repr(b0.key) if b0 else None)
 
                     while running() and controller.is_open():
                         try:

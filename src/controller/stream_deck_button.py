@@ -66,10 +66,6 @@ class StreamDeckButton:
         new_config = self.config_supplier()
         if not self.needs_render and new_active == self.active and new_config == self.config:
             return
-        if new_config != self.config:
-            print(f'{self.key} new config: {new_config._key()} instead of {self.config._key()}')
-        if new_active != self.active:
-            print(f'{self.key} new active: {new_active} instead of {self.active}')
         if new_config.key:
             self.key = self._validate_key(new_config.key)
         self.active = new_active
