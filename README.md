@@ -1,5 +1,5 @@
 # FRC Stream Deck Controller
-Driver Station side code for using a Stream Deck XL as an FRC Robot Controller via NetworkTables4 communication. See https://github.com/FRC3476/FRC-2026-Rebuilt-Systemcore *[currently private for non-FRC 3476 members]* for the robot side code.
+Driver Station side code for using a Stream Deck XL as an FRC Robot Controller via NetworkTables4 communication. See https://github.com/FRC3476/FRC-2026-Public `Rebuilt-Systemcore-dev` for the robot side code.
 
 ## Install
 On Windows, simply download StreamDeck2027-Windows.exe from the [latest release](https://github.com/karlolson5/StreamDeck2027/releases). To allow running the app without confirming the prompt, right-click the .exe file and select Properties, then check the Unblock checkbox near the bottom of the General tab, then click Apply, and then click OK.
